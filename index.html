@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph-fill ph-sparkle"></i>
+                <span>FinanceFlow</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#nova-movimentacao" class="nav-item">
+                    <i class="ph ph-plus-circle"></i>
+                    <span>Movimentações</span>
+                </a>
+                <a href="#analises" class="nav-item">
+                    <i class="ph ph-chart-donut"></i>
+                    <span>Análises</span>
+                </a>
+                <a href="#historico" class="nav-item">
+                    <i class="ph ph-clock-counter-clockwise"></i>
+                    <span>Histórico</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Ayra Camelo • 2026</p>
+            </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="main-wrapper" id="dashboard">
+
+            <!-- SAUDAÇÃO E PERFIL -->
+            <header class="topbar">
+                <div class="welcome-text">
+                    <h1>Bem-vinda, Ayra</h1>
+                    <p>Aqui está o resumo das suas finanças pessoais</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">AC</div>
+                    <div class="user-info">
+                        <strong>Ayra Camelo</strong>
+                        <span>Conta Pessoal</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- GRADE ESTILO BENTO GRID -->
+            <main class="bento-grid">
+
+                <!-- CARDS DE RESUMO -->
+                <section class="card summary-card highlight-card">
+                    <div class="card-header">
+                        <span>Saldo Atual</span>
+                        <span class="pill-badge">Total</span>
+                    </div>
+                    <p class="card-value" id="balance-display">R$ 0,00</p>
+                </section>
+
+                <section class="card summary-card">
+                    <div class="card-header">
+                        <span>Receitas</span>
+                        <i class="ph ph-arrow-up-right icon-income"></i>
+                    </div>
+                    <p class="card-value" id="income-display">R$ 0,00</p>
+                </section>
+
+                <section class="card summary-card">
+                    <div class="card-header">
+                        <span>Despesas</span>
+                        <i class="ph ph-arrow-down-right icon-expense"></i>
+                    </div>
+                    <p class="card-value" id="expense-display">R$ 0,00</p>
+                </section>
+
+                <!-- FORMULÁRIO -->
+                <section class="card form-card" id="nova-movimentacao">
+                    <div class="card-header">
+                        <h2>Adicionar movimentação</h2>
+                    </div>
+                    <form id="transaction-form">
+                        <div class="form-group">
+                            <label for="description">Descrição</label>
+                            <input type="text" id="description" placeholder="Ex.: Salário, Aluguel...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="value">Valor (R$)</label>
+                            <input type="number" id="value" step="0.01" placeholder="Ex.: 50.00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Tipo</label>
+                            <select id="type">
+                                <option value="">Selecione</option>
+                                <option value="income">Receita</option>
+                                <option value="expense">Despesa</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Categoria</label>
+                            <select id="category">
+                                <option value="">Selecione</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Moradia">Moradia</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Salário">Salário</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="ph ph-plus"></i> Adicionar movimentação
+                        </button>
+                    </form>
+                </section>
+
+                <!-- GRÁFICO -->
+                <section class="card chart-card" id="analises">
+                    <div class="card-header">
+                        <h2>Despesas por Categoria</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="expense-chart"></canvas>
+                    </div>
+                    <p id="chart-empty-message" class="empty-message">Adicione uma despesa para ver o gráfico.</p>
+                </section>
+
+                <!-- HISTÓRICO -->
+                <section class="card history-card" id="historico">
+                    <div class="card-header history-header">
+                        <h2>Histórico de movimentações</h2>
+                        <div class="filter-pills">
+                            <button type="button" class="pill-btn active" data-filter="all">Todas</button>
+                            <button type="button" class="pill-btn" data-filter="income">Receitas</button>
+                            <button type="button" class="pill-btn" data-filter="expense">Despesas</button>
+                        </div>
+                    </div>
+
+                    <ul id="transaction-list" class="transaction-list"></ul>
+                    <p id="empty-message" class="empty-message">Nenhuma movimentação registrada ainda.</p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

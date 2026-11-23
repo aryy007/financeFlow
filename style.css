@@ -1,0 +1,516 @@
+/* VARIÁVEIS DE TEMA (DARK ROSÉ FINTECH) */
+:root {
+    --bg-main: #0e0c10;
+    --bg-sidebar: #141117;
+    --bg-card: #18151c;
+    --bg-input: #211d26;
+    --border-subtle: #2b2530;
+    --border-accent: rgba(232, 154, 179, 0.35);
+
+    --text-primary: #f5f2f7;
+    --text-secondary: #9c92a3;
+
+    --accent-pink: #e89ab3;
+    --accent-rose: #c45d7b;
+    --accent-glow: rgba(232, 154, 179, 0.16);
+
+    --color-income: #4ade80;
+    --color-expense: #f87171;
+}
+
+/* RESET E BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* LAYOUT PRINCIPAL (SIDEBAR + CONTEÚDO) */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-subtle);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 0 10px;
+    margin-bottom: 36px;
+}
+
+.logo i {
+    color: var(--accent-pink);
+    font-size: 1.4rem;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+}
+
+.nav-item:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.nav-item.active {
+    color: var(--text-primary);
+    background: linear-gradient(90deg, rgba(232, 154, 179, 0.22) 0%, rgba(232, 154, 179, 0.04) 100%);
+    border-color: var(--border-accent);
+}
+
+.nav-item.active i {
+    color: var(--accent-pink);
+}
+
+.sidebar-footer {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: 12px 10px 0;
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* ÁREA PRINCIPAL */
+.main-wrapper {
+    flex: 1;
+    padding: 32px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.welcome-text h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.welcome-text p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--bg-card);
+    padding: 8px 16px 8px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-pink), var(--accent-rose));
+    color: #0e0c10;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-info strong {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.user-info span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* BENTO GRID */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 24px;
+    transition: border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: rgba(232, 154, 179, 0.25);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.card-header h2 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* CARDS DE RESUMO */
+.summary-card .card-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.highlight-card {
+    background: radial-gradient(circle at top right, var(--accent-glow), transparent 65%), var(--bg-card);
+    border-color: var(--border-accent);
+}
+
+.pill-badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: rgba(232, 154, 179, 0.15);
+    color: var(--accent-pink);
+    border: 1px solid var(--border-accent);
+}
+
+.icon-income {
+    color: var(--color-income);
+    font-size: 1.25rem;
+    background: rgba(74, 222, 128, 0.1);
+    padding: 6px;
+    border-radius: 50%;
+}
+
+.icon-expense {
+    color: var(--color-expense);
+    font-size: 1.25rem;
+    background: rgba(248, 113, 113, 0.1);
+    padding: 6px;
+    border-radius: 50%;
+}
+
+/* FORMULÁRIO (2 COLUNAS) */
+.form-card {
+    grid-column: span 2;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #6b6273;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent-pink);
+}
+
+.btn-primary {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    background: linear-gradient(135deg, var(--accent-pink), var(--accent-rose));
+    color: #0e0c10;
+    border: none;
+    padding: 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+    opacity: 0.92;
+}
+
+.btn-primary:active {
+    transform: scale(0.99);
+}
+
+/* GRÁFICO (1 COLUNA) */
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.chart-container {
+    max-width: 240px;
+    margin: auto;
+    width: 100%;
+}
+
+/* HISTÓRICO (LARGURA TOTAL - 3 COLUNAS) */
+.history-card {
+    grid-column: 1 / -1;
+}
+
+.history-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* PÍLULAS DE FILTRO */
+.filter-pills {
+    display: flex;
+    gap: 8px;
+}
+
+.pill-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pill-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+}
+
+.pill-btn.active {
+    background-color: var(--accent-pink);
+    color: #0e0c10;
+    border-color: var(--accent-pink);
+    font-weight: 600;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding: 20px 0;
+}
+
+.transaction-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.2s ease;
+}
+
+.transaction-item:hover {
+    border-color: rgba(232, 154, 179, 0.25);
+}
+
+.transaction-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.transaction-info strong {
+    color: var(--text-primary);
+    font-size: 0.98rem;
+}
+
+.transaction-category {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.transaction-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.transaction-amount.income {
+    color: var(--color-income);
+    font-weight: 600;
+}
+
+.transaction-amount.expense {
+    color: var(--color-expense);
+    font-weight: 600;
+}
+
+.delete-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: rgba(248, 113, 113, 0.15);
+    color: var(--color-expense);
+    border-color: var(--color-expense);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 960px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        padding: 16px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .logo {
+        margin-bottom: 0;
+    }
+
+    .nav-menu {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    .nav-item span,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card,
+    .history-card {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-wrapper {
+        padding: 20px 16px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+}
